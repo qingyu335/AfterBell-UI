@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>铃后（AfterBell）UI 版本预览与源码下载（V2 ~ V5）</title>
+  <title>铃后（AfterBell）UI 版本预览与源码下载（V2 ~ V8.3）</title>
   <style>
     :root {
-      --bg: #f4f7f6;
-      --surface: #ffffff;
-      --surface-soft: #eef4f1;
-      --text: #1f302b;
-      --muted: #61746d;
-      --border: rgba(34, 62, 52, 0.09);
-      --accent: #5c957f;
-      --accent-soft: rgba(92, 149, 127, 0.13);
-      --blue-soft: #eef1fa;
-      --blue-text: #344a75;
-      --shadow: 0 10px 28px -16px rgba(34, 66, 54, 0.16);
+      --bg: #f5f4fb;
+      --surface: rgba(255, 255, 255, 0.90);
+      --surface-soft: #f0eff9;
+      --text: #23294d;
+      --muted: #666c8a;
+      --border: rgba(68, 60, 142, 0.10);
+      --accent: #6c5ce7;
+      --accent-soft: rgba(108, 92, 231, 0.12);
+      --blue-soft: #eef2ff;
+      --blue-text: #455299;
+      --shadow: 0 12px 32px -18px rgba(58, 52, 128, 0.22);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
-      background: linear-gradient(160deg, #dff1e9 0%, #f3f7f6 34%, #f7f9f8 100%);
+      background: linear-gradient(150deg, #e9e7fd 0%, #f5f4fb 38%, #fdf6ee 100%);
       background-attachment: fixed;
       color: var(--text);
       min-height: 100dvh;
@@ -30,8 +30,8 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
       padding: 12px 24px;
       display: flex;
@@ -42,11 +42,12 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo {
-      width: 36px; height: 36px; border-radius: 11px;
-      background: var(--accent); color: #fff;
+      width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(135deg, #6c5ce7 0%, #8fa8ff 58%, #ffd9a8 100%);
+      color: #fff;
       font-weight: 700; font-size: 15px;
       display: grid; place-items: center;
-      box-shadow: 0 8px 18px -10px rgba(92, 149, 127, 0.7);
+      box-shadow: 0 8px 18px -10px rgba(108, 92, 231, 0.65);
     }
     .brand h1 { font-size: 16px; font-weight: 700; }
     .brand p { font-size: 12px; color: var(--muted); margin-top: 1px; }
@@ -66,13 +67,14 @@
     }
     .mode-btn.active {
       background: #fff; color: var(--accent);
-      box-shadow: 0 2px 8px rgba(34, 62, 52, 0.10);
+      box-shadow: 0 2px 8px rgba(58, 52, 128, 0.12);
     }
     .container { max-width: 1220px; margin: 0 auto; padding: 24px; }
     .hint-bar {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
       border: 1px solid #fff;
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 14px 18px;
       margin-bottom: 20px;
       display: flex; align-items: center; justify-content: space-between;
@@ -92,8 +94,9 @@
     }
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 22px;
       padding: 22px;
       box-shadow: var(--shadow);
       display: flex; flex-direction: column; justify-content: space-between;
@@ -102,12 +105,12 @@
     }
     .card:hover {
       transform: translateY(-2px);
-      border-color: rgba(92, 149, 127, 0.35);
-      box-shadow: 0 16px 34px -16px rgba(34, 66, 54, 0.20);
+      border-color: rgba(108, 92, 231, 0.35);
+      box-shadow: 0 18px 36px -18px rgba(108, 92, 231, 0.28);
     }
     .card.featured {
-      background: linear-gradient(145deg, #ffffff 0%, #ebf6f0 100%);
-      border-color: rgba(92, 149, 127, 0.34);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(238, 236, 255, 0.92) 55%, rgba(255, 241, 224, 0.90) 100%);
+      border-color: rgba(108, 92, 231, 0.32);
     }
     .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .ver-pill {
@@ -116,7 +119,10 @@
       padding: 4px 11px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent);
     }
-    .ver-pill.latest { background: var(--accent); color: #fff; }
+    .ver-pill.latest {
+      background: linear-gradient(135deg, #6c5ce7 0%, #8fa8ff 100%);
+      color: #fff;
+    }
     .swatches { display: flex; gap: 5px; }
     .swatch {
       width: 14px; height: 14px; border-radius: 999px;
@@ -145,12 +151,15 @@
       border: 1px solid transparent;
       transition: opacity 0.15s ease, background 0.15s ease;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary {
+      background: linear-gradient(135deg, #6c5ce7 0%, #7f8ef5 100%);
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.92; }
     .btn-secondary { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
-    .btn-secondary:hover { background: #e1ece7; }
-    .btn-download { background: var(--blue-soft); color: var(--blue-text); border-color: rgba(52, 74, 117, 0.12); }
-    .btn-download:hover { background: #e2e8f7; }
+    .btn-secondary:hover { background: #e5e3f6; }
+    .btn-download { background: var(--blue-soft); color: var(--blue-text); border-color: rgba(69, 82, 153, 0.14); }
+    .btn-download:hover { background: #e2e8ff; }
 
     /* Split Comparison Mode */
     .compare-wrap { display: none; flex-direction: column; height: calc(100dvh - 64px); }
@@ -206,11 +215,11 @@
       <div class="logo">铃</div>
       <div>
         <h1>铃后（AfterBell）UI 版本在线预览与源码下载</h1>
-        <p>V2 ~ V5 四版本独立公网访问 · 手机电脑直开 · 支持同屏对比与单版源码下载</p>
+        <p>V2 ~ V8.3 五版本独立公网访问 · 手机电脑直开 · 支持同屏对比与纯净源码下载</p>
       </div>
     </div>
     <div class="mode-switch">
-      <button type="button" class="mode-btn active" id="btnOverview">版本总览（V2~V5）</button>
+      <button type="button" class="mode-btn active" id="btnOverview">版本总览（V2~V8.3）</button>
       <button type="button" class="mode-btn" id="btnCompare">同屏左右对比</button>
     </div>
   </header>
@@ -218,7 +227,7 @@
   <main class="container" id="overviewView">
     <div class="hint-bar">
       <div>
-        <strong>团队协作提示：</strong>每一版均可直接点击「在线预览」在手机/电脑查看，也可点击「下载源码 (.zip)」直接下载对应版本完整前端源代码（解压后 <code>npm install &amp;&amp; npm run dev</code> 即可运行）。
+        <strong>团队协作提示：</strong>每一版均可直接点击「在线预览」在手机/电脑查看，也可点击「下载源码 (.zip)」直接下载对应版本纯净前端源代码（解压后 <code>npm install &amp;&amp; npm run dev</code> 即可运行）。
       </div>
       <div id="originLabel"></div>
     </div>
@@ -244,17 +253,17 @@
     <div class="compare-stage" id="compareStage">
       <div class="pane">
         <div class="pane-head">
-          <span id="leftTitle">V4</span>
-          <a id="leftOpen" href="./v4/" target="_blank" rel="noreferrer">全屏打开 ↗</a>
+          <span id="leftTitle">V5</span>
+          <a id="leftOpen" href="./v5/" target="_blank" rel="noreferrer">全屏打开 ↗</a>
         </div>
-        <iframe id="leftFrame" src="./v4/" title="左侧对比版本"></iframe>
+        <iframe id="leftFrame" src="./v5/" title="左侧对比版本"></iframe>
       </div>
       <div class="pane">
         <div class="pane-head">
-          <span id="rightTitle">V5</span>
-          <a id="rightOpen" href="./v5/" target="_blank" rel="noreferrer">全屏打开 ↗</a>
+          <span id="rightTitle">V8.3</span>
+          <a id="rightOpen" href="./v8.3/" target="_blank" rel="noreferrer">全屏打开 ↗</a>
         </div>
-        <iframe id="rightFrame" src="./v5/" title="右侧对比版本"></iframe>
+        <iframe id="rightFrame" src="./v8.3/" title="右侧对比版本"></iframe>
       </div>
     </div>
   </section>
@@ -262,9 +271,17 @@
   <script>
     const VERSIONS = [
       {
-        id: 'v5',
-        tag: 'V5 · 最新推荐',
+        id: 'v8.3',
+        tag: 'V8.3 · 最新推荐',
         latest: true,
+        title: '铃后品牌磨砂玻璃官网 + 两级图标资料库 + 教师教研讨论广场',
+        desc: '全新蓝紫暖日落品牌视觉（#6C5CE7 → #8FA8FF → #FFD9A8）与双层磨砂玻璃质感；默认进入产品宣传官网（含显眼登录）；手机端升级总控首页（实时搜索 + 4×2 核心功能矩阵）；彻底分离「课程资料库（两级图标目录）」与「教研广场（跨校教师讨论社区 + AI 共识）」。',
+        zip: './downloads/AfterBell-v8.3-source.zip',
+        swatches: ['#6C5CE7', '#8FA8FF', '#FFD9A8', '#FFFFFF']
+      },
+      {
+        id: 'v5',
+        tag: 'V5 · 青瓷薄荷白瓷',
         title: '清新青瓷薄荷白瓷粉彩（手机与网页高度统一）',
         desc: '顶部淡薄荷柔雾问候 + 倾斜电路简图半透明主卡 + 4 枚哑光柔彩线性图标 + 左高右双粉彩非对称 Bento；精简 4 套同源清新配色，手机端与网页端完全统一。',
         zip: './downloads/AfterBell-v5-source.zip',
@@ -334,8 +351,8 @@
       rightSelect.add(new Option(v.tag + ' · ' + v.title, v.id));
     });
 
-    leftSelect.value = 'v4';
-    rightSelect.value = 'v5';
+    leftSelect.value = 'v5';
+    rightSelect.value = 'v8.3';
 
     const overviewView = document.getElementById('overviewView');
     const compareView = document.getElementById('compareView');
@@ -372,8 +389,8 @@
       const btn = e.target.closest('button[data-compare]');
       if (!btn) return;
       const targetId = btn.getAttribute('data-compare');
-      leftSelect.value = targetId === 'v5' ? 'v4' : targetId;
-      rightSelect.value = 'v5';
+      leftSelect.value = targetId === 'v8.3' ? 'v5' : targetId;
+      rightSelect.value = 'v8.3';
       setMode('compare');
       syncFrames();
     });
