@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>铃后（AfterBell）UI 版本预览与源码下载（V2 ~ V8.3）</title>
+  <title>铃后（AfterBell）UI 版本预览与源码下载（V2 ~ V8.5）</title>
   <style>
     :root {
       --bg: #f5f4fb;
@@ -215,11 +215,11 @@
       <div class="logo">铃</div>
       <div>
         <h1>铃后（AfterBell）UI 版本在线预览与源码下载</h1>
-        <p>V2 ~ V8.3 五版本独立公网访问 · 手机电脑直开 · 支持同屏对比与纯净源码下载</p>
+        <p>V2 ~ V8.5 六版本独立公网访问 · 手机电脑直开 · 支持同屏对比与纯净源码下载</p>
       </div>
     </div>
     <div class="mode-switch">
-      <button type="button" class="mode-btn active" id="btnOverview">版本总览（V2~V8.3）</button>
+      <button type="button" class="mode-btn active" id="btnOverview">版本总览（V2~V8.5）</button>
       <button type="button" class="mode-btn" id="btnCompare">同屏左右对比</button>
     </div>
   </header>
@@ -253,17 +253,17 @@
     <div class="compare-stage" id="compareStage">
       <div class="pane">
         <div class="pane-head">
-          <span id="leftTitle">V5</span>
-          <a id="leftOpen" href="./v5/" target="_blank" rel="noreferrer">全屏打开 ↗</a>
+          <span id="leftTitle">V8.3</span>
+          <a id="leftOpen" href="./v8.3/" target="_blank" rel="noreferrer">全屏打开 ↗</a>
         </div>
-        <iframe id="leftFrame" src="./v5/" title="左侧对比版本"></iframe>
+        <iframe id="leftFrame" src="./v8.3/" title="左侧对比版本"></iframe>
       </div>
       <div class="pane">
         <div class="pane-head">
-          <span id="rightTitle">V8.3</span>
-          <a id="rightOpen" href="./v8.3/" target="_blank" rel="noreferrer">全屏打开 ↗</a>
+          <span id="rightTitle">V8.5</span>
+          <a id="rightOpen" href="./v8.5/" target="_blank" rel="noreferrer">全屏打开 ↗</a>
         </div>
-        <iframe id="rightFrame" src="./v8.3/" title="右侧对比版本"></iframe>
+        <iframe id="rightFrame" src="./v8.5/" title="右侧对比版本"></iframe>
       </div>
     </div>
   </section>
@@ -271,9 +271,17 @@
   <script>
     const VERSIONS = [
       {
-        id: 'v8.3',
-        tag: 'V8.3 · 最新推荐',
+        id: 'v8.5',
+        tag: 'V8.5 · 最新推荐',
         latest: true,
+        title: '系统性 UI 精修 + 4 分区教研广场 + 师生全功能闭环版',
+        desc: '保留经典 V8.3 紫蓝暖杏日落磨砂主视觉；重构「动态 / 资源 / 经验 / 话题」4 分区磨砂玻璃教研广场；双端 5 项底部导航与通知提醒彻底统一去重；学情分析采用「先选班、再看学生」分层结构；完整落地课堂 7 种互动、5 模式签到、白板计时器、在线课堂连麦回放、小组教学与互评、成绩权重同步、限时答题卡考试、实验预约审批与个人空间闭环。',
+        zip: './downloads/AfterBell-v8.5-source.zip',
+        swatches: ['#6C5CE7', '#8FA8FF', '#FFD9A8', '#F5F4FB']
+      },
+      {
+        id: 'v8.3',
+        tag: 'V8.3 · 经典日落版',
         title: '铃后品牌磨砂玻璃官网 + 两级图标资料库 + 教师教研讨论广场',
         desc: '全新蓝紫暖日落品牌视觉（#6C5CE7 → #8FA8FF → #FFD9A8）与双层磨砂玻璃质感；默认进入产品宣传官网（含显眼登录）；手机端升级总控首页（实时搜索 + 4×2 核心功能矩阵）；彻底分离「课程资料库（两级图标目录）」与「教研广场（跨校教师讨论社区 + AI 共识）」。',
         zip: './downloads/AfterBell-v8.3-source.zip',
@@ -351,8 +359,8 @@
       rightSelect.add(new Option(v.tag + ' · ' + v.title, v.id));
     });
 
-    leftSelect.value = 'v5';
-    rightSelect.value = 'v8.3';
+    leftSelect.value = 'v8.3';
+    rightSelect.value = 'v8.5';
 
     const overviewView = document.getElementById('overviewView');
     const compareView = document.getElementById('compareView');
@@ -389,8 +397,8 @@
       const btn = e.target.closest('button[data-compare]');
       if (!btn) return;
       const targetId = btn.getAttribute('data-compare');
-      leftSelect.value = targetId === 'v8.3' ? 'v5' : targetId;
-      rightSelect.value = 'v8.3';
+      leftSelect.value = targetId === 'v8.5' ? 'v8.3' : targetId;
+      rightSelect.value = 'v8.5';
       setMode('compare');
       syncFrames();
     });
